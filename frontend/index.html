@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arıza Takip</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Arıza Takip</div>
+    <nav class="nav">
+      <button id="navAdmin" class="link hidden">Admin</button>
+      <button id="navTech" class="link hidden">Tekniker</button>
+      <button id="logoutBtn" class="btn danger hidden">Çıkış Yap</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- login -->
+    <section id="login" class="view">
+      <div class="card card-center">
+        <h1>Giriş</h1>
+        <div id="loginError" class="error hidden"></div>
+        <label class="field"><span>Kullanıcı Adı</span><input id="loginUser" /></label>
+        <label class="field"><span>Şifre</span><input id="loginPass" type="password" /></label>
+        <button id="loginBtn" class="btn primary full">Giriş Yap</button>
+        <p class="muted">Default: <b>admin / admin</b></p>
+      </div>
+    </section>
+
+    <!-- admin -->
+    <section id="admin" class="view hidden">
+      <div class="container">
+        <h2>Tekniker Yönetimi</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Yeni Tekniker</h3>
+            <label class="field"><span>Kullanıcı Adı</span><input id="techUser" /></label>
+            <label class="field"><span>Şifre</span><input id="techPass" type="password" /></label>
+            <button id="addTechBtn" class="btn primary">Ekle</button>
+            <div id="addTechMsg" class="success hidden">Eklendi</div>
+          </div>
+          <div class="card">
+            <h3>Teknikerler</h3>
+            <table class="table"><thead><tr><th>Kullanıcı</th><th class="right">İşlem</th></tr></thead><tbody id="techList"></tbody></table>
+            <div id="noTech" class="muted">Kayıt yok</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- technician -->
+    <section id="tech" class="view hidden">
+      <div class="container">
+        <h2>Tekniker Paneli</h2>
+        <div class="card">
+          <h3>Yeni Arıza</h3>
+          <label class="field"><span>Arıza İsmi</span><input id="ticketName" /></label>
+          <label class="field"><span>Açıklama</span><input id="ticketDesc" /></label>
+          <label class="field"><span>Fotoğraf</span><input id="ticketPhoto" type="file" accept="image/*" /></label>
+          <button id="addTicketBtn" class="btn primary">Ekle</button>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Mevcut Arızalar</h3>
+            <div id="openList"></div>
+            <div id="noOpen" class="muted">Liste boş</div>
+          </div>
+          <div class="card">
+            <h3>Çözülmüş Arızalar</h3>
+            <div id="resolvedList"></div>
+            <div id="noResolved" class="muted">Liste boş</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirmDialog" class="dialog"><form method="dialog" class="dialog-body">
+    <h3 id="confirmTitle">Emin misiniz?</h3><p id="confirmDesc" class="muted"></p>
+    <menu class="right"><button value="cancel" class="btn">Vazgeç</button><button value="ok" class="btn danger">Evet</button></menu>
+  </form></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
